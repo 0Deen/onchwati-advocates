@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-warm font-sans text-[17px] leading-relaxed text-ink antialiased; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  ::selection { background: #701F32; color: #fff; }
+  :focus-visible { outline: 3px solid #701F32; outline-offset: 3px; }
+  .on-dark :focus-visible, .bg-maroon :focus-visible, .bg-maroon-deep :focus-visible { outline-color: #fff; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center px-6 py-3 text-[15px] font-semibold transition-colors duration-200;
+  }
+  .btn-primary { @apply bg-maroon text-white hover:bg-maroon-rich; }
+  .btn-outline { @apply border border-maroon text-maroon hover:bg-maroon hover:text-white; }
+  .container-x { @apply mx-auto max-w-page px-6; }
+  .field { @apply mt-2 block w-full border border-line bg-white px-4 py-3 text-ink placeholder:text-muted/70 focus:border-maroon; }
+  .prose-body p { @apply mb-5 text-lg leading-[1.8]; }
+}
+
+/* One orchestrated entrance, used on the home hero only. */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.rise-2 { animation-delay: 0.12s; }
+.rise-3 { animation-delay: 0.24s; }
+.rise-4 { animation-delay: 0.38s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-delay: 0ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* Gentle fade-up as sections scroll into view. Browsers without support simply show the content. */
+@supports (animation-timeline: view()) {
+  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 5% entry 45%; }
+}
